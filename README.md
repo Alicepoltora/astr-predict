@@ -1,66 +1,26 @@
-## Foundry
+# ASTR Predict
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Prediction market on Soneium powered by ASTR.
 
-Foundry consists of:
+## Smart Contracts (Foundry)
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```
+forge build
+forge test
+forge script script/DeployPredictionMarket.s.sol --rpc-url soneium_minato --broadcast
 ```
 
-### Test
+## Frontend (React + Vite + wagmi)
 
-```shell
-$ forge test
+```
+cd frontend
+npm install
+npm run dev
 ```
 
-### Format
+## Architecture
 
-```shell
-$ forge fmt
-```
+- `src/PredictionMarket.sol` — main contract (create markets, bet, resolve, claim)
+- `src/interfaces/IASTR.sol` — ASTR token interface
+- `frontend/` — React SPA with wallet connect, market creation, betting, claiming
 
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
